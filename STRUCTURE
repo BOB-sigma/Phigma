@@ -1,0 +1,87 @@
+print("HELLO IM YOUR VERY OWN AI CHATBOT,ASK ME ANYHTING I KNOW EVERYTHING. lets first continue by askin your name")
+NAME_user = input("PLEASE ENTER YOUR NAME")
+print(f"HI,{NAME_user}")
+print("WANNA ASK A QUESTION RELEATED TO CAPITALS?")
+import difflib
+
+# 1. Capital Data Dictionary (All lowercase keys for easy matching)
+capitals = {
+    "afghanistan": "Kabul", "albania": "Tirana", "algeria": "Algiers", "andorra": "Andorra la Vella",
+    "angola": "Luanda", "antigua and barbuda": "Saint John's", "argentina": "Buenos Aires", "armenia": "Yerevan",
+    "australia": "Canberra", "austria": "Vienna", "azerbaijan": "Baku", "bahamas": "Nassau",
+    "bahrain": "Manama", "bangladesh": "Dhaka", "barbados": "Bridgetown", "belarus": "Minsk",
+    "belgium": "Brussels", "belize": "Belmopan", "benin": "Porto-Novo", "bhutan": "Thimphu",
+    "bolivia": "Sucre", "bosnia and herzegovina": "Sarajevo", "botswana": "Gaborone", "brazil": "Brasília",
+    "brunei": "Bandar Seri Begawan", "bulgaria": "Sofia", "burkina faso": "Ouagadougou", "burundi": "Gitega",
+    "cambodia": "Phnom Penh", "cameroon": "Yaoundé", "canada": "Ottawa", "cape verde": "Praia",
+    "central african republic": "Bangui", "chad": "N'Djamena", "chile": "Santiago", "china": "Beijing",
+    "colombia": "Bogotá", "comoros": "Moroni", "congo (brazzaville)": "Brazzaville", "congo (kinshasa)": "Kinshasa",
+    "costa rica": "San José", "croatia": "Zagreb", "cuba": "Havana", "cyprus": "Nicosia",
+    "czechia": "Prague", "denmark": "Copenhagen", "djibouti": "Djibouti", "dominica": "Roseau",
+    "dominican republic": "Santo Domingo", "east timor": "Dili", "ecuador": "Quito", "egypt": "Cairo",
+    "el salvador": "San Salvador", "equatorial guinea": "Malabo", "eritrea": "Asmara", "estonia": "Tallinn",
+    "eswatini": "Mbabane", "ethiopia": "Addis Ababa", "fiji": "Suva", "finland": "Helsinki",
+    "france": "Paris", "gabon": "Libreville", "gambia": "Banjul", "georgia": "Tbilisi",
+    "germany": "Berlin", "ghana": "Accra", "greece": "Athens", "grenada": "St. George's",
+    "guatemala": "Guatemala City", "guinea": "Conakry", "guinea-bissau": "Bissau", "guyana": "Georgetown",
+    "haiti": "Port-au-Prince", "honduras": "Tegucigalpa", "hungary": "Budapest", "iceland": "Reykjavik",
+    "india": "New Delhi", "indonesia": "Jakarta", "iran": "Tehran", "iraq": "Baghdad",
+    "ireland": "Dublin", "israel": "Jerusalem", "italy": "Rome", "ivory coast": "Yamoussoukro",
+    "jamaica": "Kingston", "japan": "Tokyo", "jordan": "Amman", "kazakhstan": "Astana",
+    "kenya": "Nairobi", "kiribati": "Tarawa", "kosovo": "Pristina", "kuwait": "Kuwait City",
+    "kyrgyzstan": "Bishkek", "laos": "Vientiane", "latvia": "Riga", "lebanon": "Beirut",
+    "lesotho": "Maseru", "liberia": "Monrovia", "libya": "Tripoli", "liechtenstein": "Vaduz",
+    "lithuania": "Vilnius", "luxembourg": "Luxembourg", "madagascar": "Antananarivo", "malawi": "Lilongwe",
+    "malaysia": "Kuala Lumpur", "maldives": "Malé", "mali": "Bamako", "malta": "Valletta",
+    "marshall islands": "Majuro", "mauritania": "Nouakchott", "mauritius": "Port Louis", "mexico": "Mexico City",
+    "micronesia": "Palikir", "moldova": "Chisinau", "monaco": "Monaco", "mongolia": "Ulaanbaatar",
+    "montenegro": "Podgorica", "morocco": "Rabat", "mozambique": "Maputo", "myanmar": "Naypyidaw",
+    "namibia": "Windhoek", "nauru": "Yaren", "nepal": "Kathmandu", "netherlands": "Amsterdam",
+    "new zealand": "Wellington", "nicaragua": "Managua", "niger": "Niamey", "nigeria": "Abuja",
+    "north korea": "Pyongyang", "north macedonia": "Skopje", "norway": "Oslo", "oman": "Muscat",
+    "pakistan": "Islamabad", "palau": "Ngerulmud", "palestine": "Jerusalem", "panama": "Panama City",
+    "papua new guinea": "Port Moresby", "paraguay": "Asunción", "peru": "Lima", "philippines": "Manila",
+    "poland": "Warsaw", "portugal": "Lisbon", "qatar": "Doha", "romania": "Bucharest",
+    "russia": "Moscow", "rwanda": "Kigali", "saint kitts and nevis": "Basseterre", "saint lucia": "Castries",
+    "saint vincent": "Kingstown", "samoa": "Apia", "san marino": "San Marino", "sao tome and principe": "São Tomé",
+    "saudi arabia": "Riyadh", "senegal": "Dakar", "serbia": "Belgrade", "seychelles": "Victoria",
+    "sierra leone": "Freetown", "singapore": "Singapore", "slovakia": "Bratislava", "slovenia": "Ljubljana",
+    "solomon islands": "Honiara", "somalia": "Mogadishu", "south africa": "Pretoria", "south korea": "Seoul",
+    "south sudan": "Juba", "spain": "Madrid", "sri lanka": "Sri Jayawardenepura Kotte", "sudan": "Khartoum",
+    "suriname": "Paramaribo", "sweden": "Stockholm", "switzerland": "Bern", "syria": "Damascus",
+    "taiwan": "Taipei", "tajikistan": "Dushanbe", "tanzania": "Dodoma", "thailand": "Bangkok",
+    "togo": "Lomé", "tonga": "Nukuʻalofa", "trinidad and tobago": "Port of Spain", "tunisia": "Tunis",
+    "turkey": "Ankara", "turkmenistan": "Ashgabat", "tuvalu": "Funafuti", "uganda": "Kampala",
+    "ukraine": "Kyiv", "united arab emirates": "Abu Dhabi", "united kingdom": "London", "united states": "Washington, D.C.",
+    "uruguay": "Montevideo", "uzbekistan": "Tashkent", "vanuatu": "Port Vila", "vatican city": "Vatican City",
+    "venezuela": "Caracas", "vietnam": "Hanoi", "yemen": "Sanaa", "zambia": "Lusaka", "zimbabwe": "Harare"
+}
+
+# 2. Search Function
+def find_capital(user_input):
+    # Clean user text: remove extra spaces and convert to lowercase
+    cleaned_input = user_input.strip().lower()
+
+    # Direct match check
+    if cleaned_input in capitals:
+        return f"The capital of {user_input.title()} is {capitals[cleaned_input]}."
+
+    # Fuzzy match check (finds the closest name if user made a typo)
+    closest_matches = difflib.get_close_matches(cleaned_input, capitals.keys(), n=1, cutoff=0.6)
+
+    if closest_matches:
+        matched_country = closest_matches[0]
+        return f"Did you mean {matched_country.title()}? The capital is {capitals[matched_country]}."
+
+    return "Sorry, I couldn't find that country. Please check the spelling!"
+
+# 3. Running Loop Simulation
+print("Bot: Ask me the capital of any country! (Type 'exit' to quit)")
+while True:
+    user_query = input("You: ")
+    if user_query.strip().lower() == "exit":
+        print("Bot: Goodbye!")
+        break
+
+    bot_response = find_capital(user_query)
+    print(f"Bot: {bot_response}\n")
