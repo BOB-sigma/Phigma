@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bot Site</title>
+    <!-- This line links your Python server to your CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <h1>Bot Assistant</h1>
+        <div class="chat-box">
+            <p class="bot-msg">Hello! I am your Python bot. How can I help you today?</p>
+        </div>
+        <form class="input-area">
+            <input type="text" placeholder="Type a message..." required>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+</body>
+</html>
